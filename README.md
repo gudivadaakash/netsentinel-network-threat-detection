@@ -31,6 +31,20 @@ Install:
 python -m pip install -r requirements.txt
 ```
 
+
+## Desktop application (Windows)
+
+NETSENTINEL includes a PySide6 desktop interface for live capture and PCAP analysis. The original CLI remains available.
+
+Install dependencies and launch the UI from PowerShell in the project folder:
+
+```powershell
+python -m pip install -r requirements.txt
+python app.py
+```
+
+For a no-console launch on Windows, double-click `run_netsentinel.vbs`. You can also use `run_netsentinel.bat` or `python app.py`. The desktop UI provides a live event stream, elapsed-time/progress feedback, adapter refresh and friendly adapter labels, stop control, searchable event rows, severity filtering, and separate Events/Alerts tabs. It does not block traffic or perform automated response. For live capture, install Npcap and run with the permissions required by your capture setup. Reports are written to `reports/`.
+
 ## Analyze a PCAP file
 
 Use a PCAP you own or are authorized to inspect:
@@ -58,10 +72,10 @@ On Windows, live capture may require Npcap. Install it from its official source 
 ## Detection heuristics
 
 Default thresholds:
-- Possible SYN scan: at least 12 distinct destination ports from one source within a 10-second window.
-- Repeated connection attempts: at least 15 SYN packets to the same destination IP and port within 60 seconds.
-- Connection fan-out: at least 30 distinct destination IPs from one source within 60 seconds.
-- DNS burst: at least 40 DNS queries from one source within 60 seconds.
+- Possible SYN scan: at least 12 distinct destination ports from one source in the analyzed capture.
+- Repeated connection attempts: at least 15 SYN packets to the same destination IP and port in the analyzed capture.
+- Connection fan-out: at least 30 distinct destination IPs from one source in the analyzed capture.
+- DNS burst: at least 40 DNS queries from one source in the analyzed capture.
 
 These thresholds are configurable in code and are starting points for a lab, not universal detection rules. Normal software updates, vulnerability scanners, proxies, and busy clients can trigger them.
 
@@ -106,7 +120,7 @@ Packet captures may contain credentials, session tokens, personal data, and conf
 - Configurable YAML detection rules.
 - Baseline-aware anomaly detection.
 - Wazuh alert forwarding.
-- A local dashboard and alert timeline.
+- Live event streaming and an alert timeline.
 
 ## Author
 
